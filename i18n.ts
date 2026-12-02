@@ -3,10 +3,10 @@ export const T = {
     brand: "عز الدين السادات", nav_home: "الرئيسية", nav_services: "الخدمات", nav_about: "من أنا", nav_contact: "تواصل معي",
     hero_kicker: "مطور واجهات ومدير منتجات", hero_name: "عز الدين السادات",
     hero_text: "أبني مواقع وتطبيقات وأنظمة حديثة بتصميم أنيق وأداء سريع، وأؤسس فريق Zodex لصناعة المنتجات الرقمية.",
-    btn_projects: "أبرز المشاريع", btn_cv: "تحميل السيرة الذاتية", btn_wa: "تواصل واتساب",
+    btn_projects: "المشاريع المميزة", btn_cv: "تحميل السيرة الذاتية", btn_wa: "تواصل واتساب",
     stat1: "سنوات في البرمجة", stat2: "مشاريع", stat3: "مؤسس فريق",
-    featured: "أبرز المشاريع", featured_sub: "مجموعة من الأعمال التي بنيتها: تطبيقات وأنظمة ومتاجر.",
-    more: "شاهد باقي المشاريع على حسابي في GitHub", st_build: "تحت الإنشاء", st_dev: "تحت التطوير",
+    featured: "المشاريع المميزة", featured_sub: "مجموعة من الأعمال التي بنيتها: تطبيقات وأنظمة ومتاجر.",
+    new_tag: "(جديد)", more: "شاهد باقي المشاريع على حسابي في GitHub", st_build: "تحت الإنشاء", st_dev: "تحت التطوير",
     services_k: "ما أقدمه", services_t: "الخدمات", services_sub: "حلول رقمية تبدأ من الفكرة وتنتهي بمنتج جاهز للاستخدام.",
     about_k: "من أنا", about_t: "عز الدين محمد السادات",
     about_p1: "مطور واجهات أمامية ومدير منتجات من محافظة قنا بصعيد مصر. بدأت رحلتي مع البرمجة عام 2024 بالتعلم الذاتي والتجربة العملية.",
@@ -22,7 +22,7 @@ export const T = {
     phone: "الهاتف / واتساب", email: "البريد الإلكتروني",
     f_name: "اسمك", f_msg: "رسالتك", f_send: "إرسال عبر واتساب", f_note: "الرسالة تُفتح في واتساب جاهزة للإرسال.",
     foot_blurb: "مطور واجهات ومدير منتجات، مؤسس Zodex.", foot_links: "روابط سريعة", foot_contact: "معلومات التواصل", foot_social: "تابعني",
-    type: ["أهلاً", "مرحباً بك", "أنا عز الدين السادات", "مطور واجهات", "مدير منتجات", "مؤسس Zodex"],
+    type: ["أنا عز الدين السادات", "Front-end Developer", "Back-end Developer", "MERN Stack Developer", "Founder @ Zodex"],
     salawat: "اللهم صل وسلم على سيدنا محمد",
   },
   en: {
@@ -32,7 +32,7 @@ export const T = {
     btn_projects: "Featured projects", btn_cv: "Download CV", btn_wa: "WhatsApp me",
     stat1: "Years coding", stat2: "Projects", stat3: "Founder of",
     featured: "Featured Projects", featured_sub: "A selection of what I have built: apps, systems and stores.",
-    more: "See the rest of my projects on GitHub", st_build: "Under construction", st_dev: "In development",
+    new_tag: "(New)", more: "See the rest of my projects on GitHub", st_build: "Under construction", st_dev: "In development",
     services_k: "What I offer", services_t: "Services", services_sub: "Digital solutions from the first idea to a product people can use.",
     about_k: "About me", about_t: "Ezz El-Din Mohamed El-Sadat",
     about_p1: "Frontend developer and product manager from Qena, Upper Egypt. I started programming in 2024 through self-learning and hands-on practice.",
@@ -48,7 +48,22 @@ export const T = {
     phone: "Phone / WhatsApp", email: "Email",
     f_name: "Your name", f_msg: "Your message", f_send: "Send via WhatsApp", f_note: "Your message opens in WhatsApp, ready to send.",
     foot_blurb: "Frontend developer and product manager, founder of Zodex.", foot_links: "Quick links", foot_contact: "Contact", foot_social: "Follow me",
-    type: ["Hi", "Hello there", "I'm Ezz El-Din El-Sadat", "Frontend Developer", "Product Manager", "Founder of Zodex"],
+    type: ["I'm Ezz El-Din El-Sadat", "Front-end Developer", "Back-end Developer", "MERN Stack Developer", "Founder @ Zodex"],
     salawat: "اللهم صل وسلم على سيدنا محمد",
+  },
+};
+
+export const META = {
+  ar: {
+    home: ["عز الدين السادات | مطور ويب ومؤسس Zodex", "الموقع الشخصي لعز الدين السادات: مطور واجهات أمامية وخلفية (MERN Stack) ومؤسس فريق Zodex من قنا، مصر. تعرّف على مشاريعه وخدماته وتواصل معه."],
+    services: ["الخدمات | عز الدين السادات", "خدمات عز الدين السادات: تصميم وتطوير المواقع والمتاجر الإلكترونية، تطبيقات وأنظمة وألعاب، حلول بالذكاء الاصطناعي، وإدارة المشاريع والتسويق الرقمي."],
+    about: ["من أنا | عز الدين السادات", "تعرّف على عز الدين محمد السادات: مطور ومدير منتجات من محافظة قنا، مؤسس Zodex، طالب بجامعة جنوب الوادي، بدأ البرمجة عام 2024."],
+    contact: ["تواصل معي | عز الدين السادات", "تواصل مع عز الدين السادات عبر واتساب أو الهاتف أو البريد الإلكتروني. العنوان: مركز أبو تشت، محافظة قنا، مصر."],
+  },
+  en: {
+    home: ["Ezz El-Din El-Sadat | Web Developer & Founder of Zodex", "Portfolio of Ezz El-Din El-Sadat: front-end and back-end (MERN stack) developer and founder of Zodex, from Qena, Egypt. See his projects and services, and get in touch."],
+    services: ["Services | Ezz El-Din El-Sadat", "Services by Ezz El-Din El-Sadat: website and online store development, apps, systems and games, AI-powered solutions, project management and digital marketing help."],
+    about: ["About | Ezz El-Din El-Sadat", "About Ezz El-Din Mohamed El-Sadat: developer and product manager from Qena, founder of Zodex, student at South Valley University, coding since 2024."],
+    contact: ["Contact | Ezz El-Din El-Sadat", "Contact Ezz El-Din El-Sadat by WhatsApp, phone or email. Address: Abu Tesht, Qena, Egypt."],
   },
 };
