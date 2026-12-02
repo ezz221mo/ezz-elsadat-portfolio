@@ -1,6 +1,6 @@
 # Ezz El-Din El-Sadat portfolio
 
-Live: https://ezz-elsadat-portfolio-2w17.vercel.app/
+Live: https://ezz-eldin-elsadat.vercel.app/
 Mirror: https://ezz221mo.github.io/ezz-elsadat-portfolio/
 
 React 19 + TypeScript + Vite + Tailwind CSS v4 + Motion + Three.js. Arabic / English.
