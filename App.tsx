@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { T } from "./i18n";
+import { T, META } from "./i18n";
 import { contact } from "./data";
 import { Home, Services, About, Contact } from "./pages";
 
@@ -30,9 +30,17 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = lang === "ar" ? "عز الدين السادات | مطور واجهات" : "Ezz El-Din El-Sadat | Frontend Developer";
     localStorage.setItem("lang", lang);
   }, [lang]);
+  useEffect(() => {
+    const [title, desc] = META[lang][route];
+    document.title = title;
+    const set = (sel: string, attr: string, val: string) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    set('meta[name="description"]', "content", desc);
+    set('meta[property="og:title"]', "content", title);
+    set('meta[property="og:description"]', "content", desc);
+    set('meta[property="og:locale"]', "content", lang === "ar" ? "ar_EG" : "en_US");
+  }, [lang, route]);
   useEffect(() => setOpen(false), [route]);
 
   const NavLink = ({ k, cls = "" }) => (
@@ -40,7 +48,7 @@ export default function App() {
   );
   const Brand = () => (
     <a href="#/home" className="flex items-center gap-2.5 font-extrabold">
-      <span className="grid h-10 w-10 place-items-center rounded-xl grad-bg text-xl font-black">ع</span><span className="text-[15px] sm:text-base">{t.brand}</span>
+      <span className="grid h-10 w-10 place-items-center rounded-xl grad-bg text-xl font-black">Z</span><span className="text-[15px] sm:text-base">{t.brand}</span>
     </a>
   );
 
