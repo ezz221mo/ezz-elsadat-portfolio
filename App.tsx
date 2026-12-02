@@ -82,7 +82,7 @@ export default function App() {
           <div><Brand /><p className="mt-3 text-[15px] text-cream-400">{t.foot_blurb}</p></div>
           <div className="flex flex-col"><h4 className="mb-2 font-bold text-orange-300">{t.foot_links}</h4>{Object.keys(PAGES).map((k) => <a key={k} href={"#/" + k} className="py-1 text-cream-200 hover:text-green-300">{t["nav_" + k]}</a>)}</div>
           <div className="flex flex-col"><h4 className="mb-2 font-bold text-orange-300">{t.foot_contact}</h4>
-            <a dir="ltr" href="tel:+201044960460" className="py-1 text-cream-200 hover:text-green-300 text-start">{contact.phone}</a>
+            <a dir="ltr" href="tel:+201044960460" style={{unicodeBidi:"isolate"}} className="block w-full py-1 text-right text-cream-200 hover:text-green-300">{contact.phone}</a>
             <a href={"mailto:" + contact.email} className="py-1 text-cream-200 hover:text-green-300">{contact.email}</a>
             <span className="py-1 text-cream-400">{t.address_short}</span></div>
           <div><h4 className="mb-2 font-bold text-orange-300">{t.foot_social}</h4>
