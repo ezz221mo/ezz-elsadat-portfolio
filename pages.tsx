@@ -138,7 +138,7 @@ export function About({ lang }) {
             {skills.map((s, i) => <span key={s} className={`rounded-full border px-4 py-1.5 text-[15px] font-semibold ${i % 3 === 2 ? "bg-orange-600/15 border-orange-300/30" : "bg-green-600/20 border-green-300/30"}`}>{s}</span>)}
           </div>
           <h3 className="mt-7 text-xl font-bold">{t.exp}</h3>
-          <div className="mt-3 space-y-4"><TL b={t.exp1} p={t.exp1d} /></div>
+          <div className="mt-3 space-y-4"><TL b={t.exp1} p={t.exp1d} /><TL b={t.exp2} p={t.exp2d} /></div>
           <h3 className="mt-7 text-xl font-bold">{t.edu}</h3>
           <div className="mt-3"><TL b={t.edu1} p={t.edu1d} /></div>
           <p className="mt-6 text-cream-400">{t.lang}</p>
@@ -168,7 +168,7 @@ export function Contact({ lang }) {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <motion.div {...fade} className="card-surface rounded-[22px] p-7">
           <Row icon={<Icon name="pin" />} label={t.address}>{t.address_v}</Row>
-          <Row icon={<Icon name="phone" />} label={t.phone}><a dir="ltr" href="tel:+201044960460" className="hover:text-orange-300">{contact.phone}</a></Row>
+          <Row icon={<Icon name="phone" />} label={t.phone}><a dir="ltr" href="tel:+201044960460" style={{unicodeBidi:"isolate"}} className="hover:text-orange-300">{contact.phone}</a></Row>
           <Row icon={<Icon name="mail" />} label={t.email}><a href={"mailto:" + contact.email} className="hover:text-orange-300">{contact.email}</a></Row>
           <BtnPrimary href={contact.whatsapp} target="_blank" rel="noopener" className="!min-h-[46px] !px-5 !text-[15px] mt-3">{t.btn_wa}</BtnPrimary>
         </motion.div>
