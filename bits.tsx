@@ -68,5 +68,5 @@ export function Typewriter({ words }) {
     tick();
     return () => clearTimeout(id);
   }, [words]);
-  return <span aria-live="polite"><span>{text}</span><span className="caret" /></span>;
+  return <span aria-live="polite"><span dir="auto">{text}</span><span className="caret" /></span>;
 }
