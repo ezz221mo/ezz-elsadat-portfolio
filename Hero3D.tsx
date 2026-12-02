@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-// Floating 3D shapes in the site's green and orange tones. Falls back to nothing if WebGL is missing.
+// A 3D letter Z (for Zodex) in the site's green and orange tones. Falls back to nothing if WebGL is missing.
 export default function Hero3D() {
   const mount = useRef(null);
   useEffect(() => {
@@ -17,20 +17,27 @@ export default function Hero3D() {
 
     const group = new THREE.Group();
     scene.add(group);
-    const knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.5, 0.45, 160, 20),
-      new THREE.MeshStandardMaterial({ color: 0x2f6b4a, metalness: 0.55, roughness: 0.28 })
-    );
+    // The letter Z, extruded as a solid, with an orange edge outline and a wireframe halo.
+    const zs = new THREE.Shape();
+    const zp: [number, number][] = [[-2, 2.3], [2, 2.3], [2, 1.6], [-0.9, -1.55], [2, -1.55], [2, -2.3], [-2, -2.3], [-2, -1.6], [0.9, 1.55], [-2, 1.55]];
+    zp.forEach(([x, y], i) => (i ? zs.lineTo(x, y) : zs.moveTo(x, y)));
+    zs.closePath();
+    const zgeo = new THREE.ExtrudeGeometry(zs, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 4 });
+    zgeo.center();
+    const zmesh = new THREE.Mesh(zgeo, new THREE.MeshStandardMaterial({ color: 0x3f8a5f, emissive: 0x1f5238, emissiveIntensity: 0.9, metalness: 0.35, roughness: 0.35 }));
+    const zedges = new THREE.LineSegments(new THREE.EdgesGeometry(zgeo, 30), new THREE.LineBasicMaterial({ color: 0xf0b37a, transparent: true, opacity: 1 }));
     const wire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.7, 1),
-      new THREE.MeshBasicMaterial({ color: 0xc8742a, wireframe: true, transparent: true, opacity: 0.35 })
+      new THREE.IcosahedronGeometry(3.9, 1),
+      new THREE.MeshBasicMaterial({ color: 0xc8742a, wireframe: true, transparent: true, opacity: 0.16 })
     );
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(3.4, 0.03, 8, 120),
-      new THREE.MeshBasicMaterial({ color: 0x8fbf9f, transparent: true, opacity: 0.6 })
+      new THREE.TorusGeometry(4.3, 0.03, 8, 120),
+      new THREE.MeshBasicMaterial({ color: 0x8fbf9f, transparent: true, opacity: 0.45 })
     );
-    ring.rotation.x = 1.2;
-    group.add(knot, wire, ring);
+    ring.rotation.x = 1.25;
+    const zgroup = new THREE.Group();
+    zgroup.add(zmesh, zedges);
+    group.add(zgroup, wire, ring);
 
     const N = 260, pos = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) { const r = 4 + Math.random() * 5, a = Math.random() * 6.283, b = Math.random() * 3.14; pos[i * 3] = r * Math.sin(b) * Math.cos(a); pos[i * 3 + 1] = r * Math.cos(b); pos[i * 3 + 2] = r * Math.sin(b) * Math.sin(a) - 2; }
@@ -45,7 +52,7 @@ export default function Hero3D() {
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight || 1;
       renderer.setSize(w, h); camera.aspect = w / h;
-      camera.position.z = w < 700 ? 12 : 9;
+      camera.position.z = w < 700 ? 11 : 8.2;
       camera.updateProjectionMatrix();
     };
     resize();
@@ -59,12 +66,13 @@ export default function Hero3D() {
     const loop = () => {
       t += 0.01;
       if (!reduce) {
-        knot.rotation.x = t * 0.7; knot.rotation.y = t * 0.9;
-        wire.rotation.y = -t * 0.35; wire.rotation.x = t * 0.2;
-        ring.rotation.z = t * 0.5; pts.rotation.y = t * 0.08;
-        group.position.y = Math.sin(t * 2) * 0.15;
+        zgroup.rotation.y = Math.sin(t * 0.8) * 0.45; // sways so the Z always reads as a Z
+        zgroup.rotation.x = Math.sin(t * 0.6) * 0.12;
+        wire.rotation.y = -t * 0.25; wire.rotation.x = t * 0.15;
+        ring.rotation.z = t * 0.4; pts.rotation.y = t * 0.06;
+        group.position.y = Math.sin(t * 2) * 0.12;
       }
-      group.rotation.y += (mx * 0.5 - group.rotation.y) * 0.04;
+      group.rotation.y += (mx * 0.35 - group.rotation.y) * 0.04;
       group.rotation.x += (my * 0.3 - group.rotation.x) * 0.04;
       renderer.render(scene, camera);
       raf = requestAnimationFrame(loop);
@@ -78,5 +86,5 @@ export default function Hero3D() {
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
     };
   }, []);
-  return <div ref={mount} className="absolute inset-0 -z-0 opacity-60" aria-hidden="true" />;
+  return <div ref={mount} className="absolute inset-0 -z-0 opacity-90" aria-hidden="true" />;
 }
