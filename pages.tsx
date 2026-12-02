@@ -25,7 +25,7 @@ function ProjectCard({ p, lang }) {
           {badge && <span className={`absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-[13px] font-extrabold ${badge[0]}`}>{badge[1]}</span>}
         </div>
         <div className="relative flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
-          <h3 className="text-xl font-bold leading-snug">{p.title[lang]}</h3>
+          <h3 className="text-xl font-bold leading-snug">{p.title[lang]}{p.isNew && <span className="ms-2 whitespace-nowrap text-base font-extrabold text-orange-300">{t.new_tag}</span>}</h3>
           <p className="flex-1 text-[15.5px] text-cream-400">{p.desc[lang]}</p>
           {p.link
             ? <BtnPrimary href={p.link} target="_blank" rel="noopener" className="!min-h-[46px] !px-5 !text-[15px] self-start mt-2">{p.cta ? p.cta[lang] : t.btn_projects}</BtnPrimary>
