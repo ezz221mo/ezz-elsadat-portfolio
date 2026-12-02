@@ -29,6 +29,7 @@ export interface Project {
   desc: Localized;
   link?: string;
   cta?: Localized;
+  isNew?: boolean;
 }
 declare global {
   interface Window { addProject: (p: Project) => void }
@@ -75,14 +76,14 @@ export const projects: Project[] = [
     link: null,
   },
   {
-    id: "grocery", image: grocery, status: "live",
+    id: "grocery", image: grocery, status: "live", isNew: true,
     title: { ar: "برنامج البقالة", en: "Grocery Management App" },
     desc: {
       ar: "تطبيق أندرويد يعمل بدون إنترنت لإدارة البقالة: نقطة بيع، مخزون، مشتريات، مصروفات، ديون العملاء وتقارير PDF.",
       en: "An offline-first Android app for running a grocery shop: point of sale, inventory, purchases, expenses, customer debts and PDF reports.",
     },
-    link: null,
-    cta: { ar: "قريبًا للتحميل", en: "Download soon" },
+    link: "https://github.com/ezz221mo/ezz-elsadat-portfolio/releases/download/apps/Grocery-App.apk",
+    cta: { ar: "تحميل التطبيق (APK)", en: "Download APK" },
   },
   {
     id: "race", image: game, status: "dev",
@@ -115,7 +116,7 @@ export const skills = ["React.js", "TypeScript", "JavaScript", "HTML5 / CSS3", "
 export function allProjects() {
   let extra: Project[] = [];
   try { extra = JSON.parse(localStorage.getItem("extraProjects") || "[]"); } catch (e) { extra = []; }
-  return projects.concat(extra);
+  return projects.concat(extra.map((p) => ({ isNew: true, ...p })));
 }
 if (typeof window !== "undefined") {
   window.addProject = (p: Project) => {
