@@ -66,7 +66,7 @@ export function Home({ lang }) {
             <div className="absolute -inset-4 rounded-[44px] grad-bg opacity-25 blur-3xl" />
             <div className="group relative rounded-[36px] bg-gradient-to-br from-green-300/70 via-green-600/40 to-orange-500/80 p-[3px] shadow-[0_30px_80px_-30px_rgba(0,0,0,.85)] transition duration-500 hover:-translate-y-2 hover:rotate-[-1.5deg] hover:shadow-[0_40px_90px_-30px_rgba(200,116,42,.6)]">
               <div className="overflow-hidden rounded-[33px] bg-ink-800">
-                <img src={heroImg} alt={t.hero_name} width="800" height="800" className="aspect-square w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.06]" style={{ filter: "contrast(1.04) saturate(1.05)" }} />
+                <img src={heroImg} alt={t.hero_name} width="800" height="800" className="aspect-square w-full object-cover object-top scale-[1.28] transition duration-700 ease-out group-hover:scale-[1.36]" style={{ filter: "contrast(1.04) saturate(1.05)" }} />
               </div>
             </div>
             <motion.span animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="absolute top-[8%] -end-[4%] rounded-2xl bg-ink-800/90 px-4 py-2 text-sm font-bold text-green-300 ring-1 ring-cream-100/15 backdrop-blur">React · TypeScript</motion.span>
@@ -138,7 +138,7 @@ export function About({ lang }) {
             {skills.map((s, i) => <span key={s} className={`rounded-full border px-4 py-1.5 text-[15px] font-semibold ${i % 3 === 2 ? "bg-orange-600/15 border-orange-300/30" : "bg-green-600/20 border-green-300/30"}`}>{s}</span>)}
           </div>
           <h3 className="mt-7 text-xl font-bold">{t.exp}</h3>
-          <div className="mt-3 space-y-4"><TL b={t.exp1} p={t.exp1d} /><TL b={t.exp2} p={t.exp2d} /></div>
+          <div className="mt-3 space-y-4"><TL b={t.exp1} p={t.exp1d} /></div>
           <h3 className="mt-7 text-xl font-bold">{t.edu}</h3>
           <div className="mt-3"><TL b={t.edu1} p={t.edu1d} /></div>
           <p className="mt-6 text-cream-400">{t.lang}</p>
