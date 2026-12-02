@@ -61,12 +61,12 @@ export function Home({ lang }) {
               ))}
             </div>
           </div>
-          <motion.div className="order-1 md:order-2 relative justify-self-center w-[min(300px,72%)] md:w-[min(420px,100%)]"
+          <motion.div className="order-1 md:order-2 relative justify-self-center w-[240px]"
             initial={{ opacity: 0, scale: 0.9, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, ease: "easeOut" }}>
             <div className="absolute -inset-4 rounded-[44px] grad-bg opacity-25 blur-3xl" />
             <div className="group relative rounded-[36px] bg-gradient-to-br from-green-300/70 via-green-600/40 to-orange-500/80 p-[3px] shadow-[0_30px_80px_-30px_rgba(0,0,0,.85)] transition duration-500 hover:-translate-y-2 hover:rotate-[-1.5deg] hover:shadow-[0_40px_90px_-30px_rgba(200,116,42,.6)]">
               <div className="overflow-hidden rounded-[33px] bg-ink-800">
-                <img src={heroImg} alt={t.hero_name} width="800" height="800" className="aspect-square w-full object-cover object-top scale-[1.28] transition duration-700 ease-out group-hover:scale-[1.36]" style={{ filter: "contrast(1.04) saturate(1.05)" }} />
+                <img src={heroImg} alt={t.hero_name} width="800" height="800" className="aspect-[3/4] w-full object-cover object-center transition duration-700 ease-out group-hover:scale-[1.05]" style={{ filter: "contrast(1.04) saturate(1.05)" }} />
               </div>
             </div>
             <motion.span animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="absolute top-[8%] -end-[4%] rounded-2xl bg-ink-800/90 px-4 py-2 text-sm font-bold text-green-300 ring-1 ring-cream-100/15 backdrop-blur">React · TypeScript</motion.span>
