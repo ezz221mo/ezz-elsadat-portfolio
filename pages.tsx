@@ -10,7 +10,7 @@ import heroImg from "./ezz-photo.jpg";
 const btnBase = "inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full font-bold text-[17px] transition active:scale-95 text-center";
 export const BtnPrimary = (p) => <a {...p} className={`${btnBase} grad-bg text-cream-100 shadow-[0_10px_30px_-10px_rgba(200,116,42,.6)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-10px_rgba(200,116,42,.8)] ${p.className || ""}`} />;
 export const BtnGhost = (p) => <a {...p} className={`${btnBase} text-cream-100 ring-[1.5px] ring-green-300/50 hover:bg-green-500/20 hover:-translate-y-1 ${p.className || ""}`} />;
-const Kicker = ({ children }) => <span className="inline-block mb-3 px-4 py-1.5 rounded-full bg-gradient-to-br from-green-600/35 to-orange-600/30 text-orange-300 font-bold text-sm ring-1 ring-orange-300/25">{children}</span>;
+const Kicker = ({ children }) => <span className="block mb-3 text-base font-bold text-orange-300">{children}</span>;
 const fade = { initial: { opacity: 0, y: 36 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.6, ease: "easeOut" as const } };
 const Section = ({ children, className = "" }) => <section className={`mx-auto max-w-[1180px] px-4 sm:px-8 py-14 md:py-24 ${className}`}>{children}</section>;
 
@@ -22,7 +22,6 @@ function ProjectCard({ p, lang }) {
       <SpotlightCard className="card-surface rounded-[22px] h-full flex flex-col hover:border-orange-300/40 transition-colors">
         <div className="relative aspect-[3/2] overflow-hidden bg-ink-700">
           <img src={p.image} alt={p.title[lang]} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-          {badge && <span className={`absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-[13px] font-extrabold ${badge[0]}`}>{badge[1]}</span>}
         </div>
         <div className="relative flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
           <h3 className="text-xl font-bold leading-snug">{p.title[lang]}{p.isNew && <span className="ms-2 whitespace-nowrap text-base font-extrabold text-orange-300">{t.new_tag}</span>}</h3>
@@ -47,7 +46,7 @@ export function Home({ lang }) {
         <div className="relative z-10 mx-auto grid max-w-[1180px] items-center gap-8 px-4 sm:px-8 pt-8 pb-16 md:min-h-[calc(100vh-76px)] md:grid-cols-[1.15fr_.85fr] md:gap-14">
           <div className="order-2 md:order-1">
             <Kicker>{t.hero_kicker}</Kicker>
-            <h1 className="text-[clamp(34px,6vw,66px)] font-black leading-[1.2]"><BlurText key={lang} text={t.hero_name} wordClass="grad-text" /></h1>
+            <h1 className="text-[clamp(42px,7.5vw,92px)] font-black leading-[1.15] tracking-tight"><BlurText key={lang} text={t.hero_name} wordClass="grad-text" /></h1>
             <div className="my-3 min-h-[1.7em] text-[clamp(24px,3.6vw,38px)] font-bold text-orange-300"><Typewriter key={lang} words={t.type} /></div>
             <p className="max-w-[60ch] text-cream-200"><ShinyText>{t.hero_text}</ShinyText></p>
             <div className="mt-7 flex flex-wrap gap-3.5">
@@ -55,11 +54,7 @@ export function Home({ lang }) {
               <BtnGhost href={contact.cv} download="Ezz-ElDin-ElSadat-CV.pdf" className="max-sm:w-full">{t.btn_cv} ⬇</BtnGhost>
               <BtnGhost href={contact.whatsapp} target="_blank" rel="noopener" className="max-sm:w-full">{t.btn_wa}</BtnGhost>
             </div>
-            <div className="mt-9 flex flex-wrap gap-8">
-              {[["2+", t.stat1], [String(projects.length), t.stat2], ["Zodex", t.stat3]].map(([b, s]) => (
-                <div key={s}><b className="block text-3xl font-black">{b}</b><span className="text-sm text-cream-400">{s}</span></div>
-              ))}
-            </div>
+            
           </div>
           <motion.div className="order-1 md:order-2 relative justify-self-center w-[240px]"
             initial={{ opacity: 0, scale: 0.9, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, ease: "easeOut" }}>
@@ -69,8 +64,6 @@ export function Home({ lang }) {
                 <img src={heroImg} alt={t.hero_name} width="800" height="800" className="aspect-[3/4] w-full object-cover object-center transition duration-700 ease-out group-hover:scale-[1.05]" style={{ filter: "contrast(1.04) saturate(1.05)" }} />
               </div>
             </div>
-            <motion.span animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="absolute top-[8%] -end-[4%] rounded-2xl bg-ink-800/90 px-4 py-2 text-sm font-bold text-green-300 ring-1 ring-cream-100/15 backdrop-blur">React · TypeScript</motion.span>
-            <motion.span animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 4.5 }} className="absolute bottom-[10%] -start-[4%] rounded-2xl bg-ink-800/90 px-4 py-2 text-sm font-bold text-orange-300 ring-1 ring-cream-100/15 backdrop-blur">AI · Product</motion.span>
           </motion.div>
         </div>
       </section>
