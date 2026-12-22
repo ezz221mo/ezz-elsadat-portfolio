@@ -50,9 +50,9 @@ export function Home({ lang }) {
             <div className="my-3 min-h-[1.7em] text-[clamp(24px,3.6vw,38px)] font-bold text-orange-300"><Typewriter key={lang} words={t.type} /></div>
             <p className="max-w-[60ch] text-cream-200"><ShinyText>{t.hero_text}</ShinyText></p>
             <div className="mt-7 flex flex-wrap gap-3.5">
-              <BtnPrimary href="#featured" onClick={(e) => { e.preventDefault(); document.getElementById("featured").scrollIntoView({ behavior: "smooth" }); }} className="max-sm:w-full">{t.btn_projects}</BtnPrimary>
-              <BtnGhost href={contact.cv} download="Ezz-ElDin-ElSadat-CV.pdf" className="max-sm:w-full">{t.btn_cv} ⬇</BtnGhost>
-              <BtnGhost href={contact.whatsapp} target="_blank" rel="noopener" className="max-sm:w-full">{t.btn_wa}</BtnGhost>
+              <BtnPrimary href={contact.whatsapp} target="_blank" rel="noopener" className="max-sm:w-full">{t.btn_wa}</BtnPrimary>
+              <BtnGhost href="#featured" onClick={(e) => { e.preventDefault(); document.getElementById("featured").scrollIntoView({ behavior: "smooth" }); }} className="max-sm:w-full">{t.btn_projects}</BtnGhost>
+              <BtnGhost href={contact.cv} download="Ezz-ElDin-ElSadat-CV.pdf" className="max-sm:w-full !text-[14px] opacity-80">{t.btn_cv} ⬇</BtnGhost>
             </div>
             
           </div>

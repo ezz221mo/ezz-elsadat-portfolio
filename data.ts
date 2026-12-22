@@ -37,31 +37,31 @@ declare global {
 
 export const projects: Project[] = [
   {
-    id: "salamtak", image: salamtak, status: "live",
-    title: { ar: "تطبيق سلامتك", en: "Salamtak App" },
-    desc: {
-      ar: "تطبيق لإدارة الأمراض المزمنة: مساعد ذكي، مواعيد وتنبيهات الأدوية، حفظ المستندات الطبية، ومجتمع للمستخدمين.",
-      en: "A chronic-disease care app: an AI assistant, medication schedules and reminders, medical document storage and a user community.",
-    },
-    link: "https://github.com/ezz221mo/ezz-elsadat-portfolio/releases/download/apps/Salamtak.apk",
-    cta: { ar: "تحميل التطبيق (APK)", en: "Download APK" },
-  },
-  {
     id: "clinics", image: nabd, status: "live",
-    title: { ar: "نظام إدارة العيادات", en: "Clinic Management System" },
+    title: { ar: "نبض الحياة — نظام دور العيادات", en: "Nabd Al-Hayat — Clinic Queue System" },
     desc: {
       ar: "نظام «نبض الحياة»: حجز المواعيد، إدارة العيادة، متابعة الدور لحظيًا وتقدير وقت الانتظار.",
-      en: "\"Nabd Al-Hayat\": appointment booking, clinic management, real-time queue tracking and waiting-time estimates.",
+      en: "A real-time system for clinics and medical centers: doctors organize appointments and examinations, and patients track their turn and estimated waiting time live — shorter waits, smoother visits.",
     },
     link: "https://nabd-amber.vercel.app/",
     cta: { ar: "فتح الموقع", en: "Open site" },
   },
   {
+    id: "grocery", image: grocery, status: "live", isNew: true,
+    title: { ar: "بقالة أم محمود — كاشير بدون إنترنت", en: "Om Mahmoud Grocery — Offline POS" },
+    desc: {
+      ar: "تطبيق أندرويد يعمل بدون إنترنت لإدارة البقالة: نقطة بيع، مخزون، مشتريات، مصروفات، ديون العملاء وتقارير PDF.",
+      en: "An offline-first Android app for running a grocery shop: point of sale, inventory, purchases, expenses, damaged stock, a customer-debt ledger, and sales and finance reports, with Arabic RTL PDF and ZIP export.",
+    },
+    link: "https://github.com/ezz221mo/ezz-elsadat-portfolio/releases/download/apps/Grocery-App.apk",
+    cta: { ar: "تحميل التطبيق (APK)", en: "Download APK" },
+  },
+  {
     id: "store", image: products, status: "live",
-    title: { ar: "المتجر الإلكتروني «منتجات عز الدين»", en: "Online Store: \"Ezzedine Products\"" },
+    title: { ar: "منتجات عز الدين — متجر رقمي", en: "Ezzedine Products — Digital Marketplace" },
     desc: {
       ar: "متجر لعرض وبيع المنتجات الرقمية: أنظمة، لوحات تحكم، قوالب، صفحات هبوط، تطبيقات وألعاب.",
-      en: "A store for digital products: systems, dashboards, templates, landing pages, apps and games.",
+      en: "A marketplace for ready-to-customize software: admin systems, dashboards, templates, landing pages, apps, and games you can buy and adapt to your business.",
     },
     link: "https://ezzedine-products.vercel.app/",
     cta: { ar: "زيارة المتجر", en: "Visit store" },
@@ -76,13 +76,13 @@ export const projects: Project[] = [
     link: null,
   },
   {
-    id: "grocery", image: grocery, status: "live", isNew: true,
-    title: { ar: "برنامج البقالة", en: "Grocery Management App" },
+    id: "salamtak", image: salamtak, status: "live",
+    title: { ar: "سلامتك — تطبيق السجل الصحي", en: "Salamtak — Health Records App" },
     desc: {
-      ar: "تطبيق أندرويد يعمل بدون إنترنت لإدارة البقالة: نقطة بيع، مخزون، مشتريات، مصروفات، ديون العملاء وتقارير PDF.",
-      en: "An offline-first Android app for running a grocery shop: point of sale, inventory, purchases, expenses, customer debts and PDF reports.",
+      ar: "تطبيق لإدارة الأمراض المزمنة: مساعد ذكي، مواعيد وتنبيهات الأدوية، حفظ المستندات الطبية، ومجتمع للمستخدمين.",
+      en: "Keep all your health records in one place: prescriptions, reports, X-rays, chronic conditions, allergies, blood type, and emergency contacts — with medication reminders and an AI assistant.",
     },
-    link: "https://github.com/ezz221mo/ezz-elsadat-portfolio/releases/download/apps/Grocery-App.apk",
+    link: "https://github.com/ezz221mo/ezz-elsadat-portfolio/releases/download/apps/Salamtak.apk",
     cta: { ar: "تحميل التطبيق (APK)", en: "Download APK" },
   },
   {
@@ -98,15 +98,15 @@ export const projects: Project[] = [
 
 export const services = [
   { icon: "web", title: { ar: "تصميم وتطوير المواقع", en: "Website Design & Development" },
-    desc: { ar: "مواقع سريعة وجذابة تعمل على الموبايل والتابلت والكمبيوتر: معارض أعمال، صفحات هبوط، ومواقع شركات.", en: "Fast, polished websites that work on phone, tablet and desktop: portfolios, landing pages and company sites." } },
+    desc: { ar: "مواقع سريعة وجذابة تعمل على الموبايل والتابلت والكمبيوتر: معارض أعمال، صفحات هبوط، ومواقع شركات.", en: "Fast, interactive, accessible websites and web apps built with React, TypeScript, and modern CSS animation." } },
   { icon: "store", title: { ar: "تصميم وتطوير المتاجر الإلكترونية", en: "Online Store Design & Development" },
     desc: { ar: "متاجر كاملة بعرض المنتجات والبحث والسلة وإدارة الطلبات ولوحة تحكم للتاجر.", en: "Complete stores with product browsing, search, cart, order handling and a merchant dashboard." } },
-  { icon: "app", title: { ar: "تطبيقات وأنظمة وألعاب", en: "Apps, Systems & Games" },
-    desc: { ar: "تطبيقات أندرويد، أنظمة إدارة العيادات والمحلات، ولوحات تحكم مخصصة حسب احتياجك.", en: "Android apps, clinic and shop management systems and custom dashboards built around your needs." } },
+  { icon: "app", title: { ar: "تطبيقات ولوحات تحكم وأنظمة أعمال", en: "Web Apps, Dashboards & Business Systems" },
+    desc: { ar: "تطبيقات أندرويد، أنظمة إدارة العيادات والمحلات، ولوحات تحكم مخصصة حسب احتياجك.", en: "Practical web applications, custom dashboards, and management systems for clinics, shops, and small businesses — built for quality, performance, and ease of use." } },
   { icon: "ai", title: { ar: "بناء حلول بالذكاء الاصطناعي", en: "Building Solutions with AI" },
     desc: { ar: "تحويل الفكرة إلى منتج بسرعة باستخدام أدوات الذكاء الاصطناعي وهندسة الأوامر، مع مراجعة بشرية للجودة.", en: "Turning an idea into a product fast with AI tools and prompt engineering, with human review for quality." } },
-  { icon: "mgmt", title: { ar: "المساعدة في إدارة المشاريع", en: "Project Management Help" },
-    desc: { ar: "تخطيط المنتج وتقسيم المهام وتنسيق الفريق من الفكرة حتى الإطلاق.", en: "Product planning, task breakdown and team coordination from idea to launch." } },
+  { icon: "mgmt", title: { ar: "من الفكرة حتى الإطلاق", en: "From Idea to Launch" },
+    desc: { ar: "تخطيط المنتج وتقسيم المهام وتنسيق الفريق من الفكرة حتى الإطلاق.", en: "I take digital projects from the first idea and plan to a live launch, combining design precision with solid engineering." } },
   { icon: "mkt", title: { ar: "المساعدة في التسويق الرقمي", en: "Digital Marketing Help" },
     desc: { ar: "تجهيز الهوية والمحتوى وصفحات الهبوط وحسابات التواصل لتوصيل منتجك للناس.", en: "Preparing branding, content, landing pages and social presence to get your product in front of people." } },
 ];
