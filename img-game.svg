@@ -1,1 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2218"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs><rect width="900" height="600" fill="url(#g)"/><g fill="none" stroke="#f3efe6" stroke-opacity=".18" stroke-width="2"><circle cx="720" cy="140" r="170"/><circle cx="720" cy="140" r="110"/><circle cx="150" cy="520" r="130"/></g><text x="450" y="350" font-size="200" text-anchor="middle" fill="#f3efe6" fill-opacity=".92" font-family="monospace" font-weight="bold">GO!</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Cairo, 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecd6"/><stop offset=".62" stop-color="#f0dfc2"/><stop offset="1" stop-color="#e7d3ae"/></linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c97a4a"/><stop offset="1" stop-color="#a85a30"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7d84"/><stop offset="1" stop-color="#33565e"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="985" cy="130" r="62" fill="#eec27f"/>
+  <circle cx="985" cy="130" r="92" fill="#eec27f" opacity=".25"/>
+  <!-- distant hills -->
+  <path d="M0 430 L210 300 L390 400 L560 285 L760 405 L940 310 L1200 430 L1200 800 L0 800Z" fill="#b7c4a8"/>
+  <path d="M0 500 L260 390 L520 485 L800 385 L1200 505 L1200 800 L0 800Z" fill="#93a983"/>
+  <!-- ground -->
+  <path d="M0 560 L1200 560 L1200 800 L0 800Z" fill="#cdbb96"/>
+  <!-- road in perspective -->
+  <path d="M455 560 L745 560 L1060 800 L140 800Z" fill="#3d3830"/>
+  <path d="M455 560 L140 800 L205 800 L492 560Z" fill="#f3ead8"/>
+  <path d="M745 560 L1060 800 L995 800 L708 560Z" fill="#f3ead8"/>
+  <g fill="#f6efe0">
+    <path d="M592 578 L608 578 L612 600 L588 600Z"/>
+    <path d="M586 622 L614 622 L620 656 L580 656Z"/>
+    <path d="M576 690 L624 690 L634 742 L566 742Z"/>
+  </g>
+  <!-- barriers -->
+  <g>
+    <path d="M120 800 L400 585 L425 585 L235 800Z" fill="#b45f45"/>
+    <path d="M235 800 L425 585 L448 585 L330 800Z" fill="#f3ead8"/>
+    <path d="M1080 800 L800 585 L775 585 L965 800Z" fill="#b45f45"/>
+    <path d="M965 800 L775 585 L752 585 L870 800Z" fill="#f3ead8"/>
+  </g>
+  <!-- trees -->
+  <g fill="#5c7a55">
+    <path d="M150 560 l34-96 34 96z"/><path d="M205 575 l26-74 26 74z"/>
+    <path d="M945 575 l26-74 26 74z"/><path d="M1000 560 l34-96 34 96z"/>
+  </g>
+  <g fill="#7a5a3d"><rect x="178" y="552" width="12" height="26"/><rect x="1028" y="552" width="12" height="26"/></g>
+  <!-- speed lines -->
+  <g stroke="#fffdf8" stroke-width="7" stroke-linecap="round" opacity=".65">
+    <path d="M250 640h110M205 685h140M845 640h110M855 685h140"/>
+  </g>
+  <!-- car, rear view -->
+  <g>
+    <ellipse cx="600" cy="758" rx="235" ry="26" fill="#2b2620" opacity=".22"/>
+    <!-- spoiler -->
+    <rect x="408" y="588" width="384" height="26" rx="13" fill="#33565e"/>
+    <rect x="452" y="610" width="22" height="44" fill="#33565e"/>
+    <rect x="726" y="610" width="22" height="44" fill="#33565e"/>
+    <!-- cabin -->
+    <path d="M478 660 C492 600 535 572 600 572 C665 572 708 600 722 660Z" fill="url(#glass)"/>
+    <path d="M512 650 C524 612 555 592 600 592 L600 650Z" fill="#ffffff" opacity=".16"/>
+    <!-- body -->
+    <path d="M392 742 C392 682 432 650 600 650 C768 650 808 682 808 742 L808 756 L392 756Z" fill="url(#car)"/>
+    <rect x="392" y="716" width="416" height="14" fill="#8a4a28" opacity=".55"/>
+    <!-- stripe -->
+    <path d="M572 650h56l10 106h-76z" fill="#f3ead8" opacity=".9"/>
+    <!-- taillights -->
+    <rect x="416" y="684" width="104" height="26" rx="13" fill="#8f3b2e"/>
+    <rect x="680" y="684" width="104" height="26" rx="13" fill="#8f3b2e"/>
+    <rect x="428" y="690" width="80" height="8" rx="4" fill="#e08a6d"/>
+    <rect x="692" y="690" width="80" height="8" rx="4" fill="#e08a6d"/>
+    <!-- plate + exhausts -->
+    <rect x="552" y="712" width="96" height="34" rx="8" fill="#fffdf8"/>
+    <text x="600" y="737" font-size="21" font-weight="800" fill="#33565e" text-anchor="middle" font-family="monospace">HERO-1</text>
+    <circle cx="448" cy="752" r="13" fill="#2b2620"/><circle cx="448" cy="752" r="6" fill="#8d8578"/>
+    <circle cx="752" cy="752" r="13" fill="#2b2620"/><circle cx="752" cy="752" r="6" fill="#8d8578"/>
+    <!-- wheels -->
+    <rect x="382" y="706" width="46" height="64" rx="16" fill="#26221d"/>
+    <rect x="772" y="706" width="46" height="64" rx="16" fill="#26221d"/>
+  </g>
+  <!-- HUD -->
+  <g font-weight="800">
+    <rect x="56" y="52" width="196" height="64" rx="18" fill="#2b2620" opacity=".82"/>
+    <text x="154" y="93" font-size="27" fill="#f6efe0" text-anchor="middle" font-family="monospace">LAP 2/3</text>
+    <rect x="884" y="216" width="232" height="76" rx="18" fill="#2b2620" opacity=".82"/>
+    <text x="1000" y="252" font-size="34" fill="#f6efe0" text-anchor="middle" font-family="monospace">148</text>
+    <text x="1000" y="280" font-size="16" fill="#d9cdb4" text-anchor="middle" font-family="monospace">km/h</text>
+    <rect x="56" y="140" width="196" height="52" rx="16" fill="#fffdf8" opacity=".88"/>
+    <text x="154" y="174" font-size="21" fill="#8a4f1e" text-anchor="middle">سباق الأبطال</text>
+  </g>
+  <!-- checkered flag -->
+  <g>
+    <rect x="1108" y="330" width="8" height="230" fill="#6f6355"/>
+    <g>
+      <rect x="1116" y="330" width="18" height="18" fill="#2b2620"/><rect x="1134" y="330" width="18" height="18" fill="#fffdf8"/><rect x="1152" y="330" width="18" height="18" fill="#2b2620"/>
+      <rect x="1116" y="348" width="18" height="18" fill="#fffdf8"/><rect x="1134" y="348" width="18" height="18" fill="#2b2620"/><rect x="1152" y="348" width="18" height="18" fill="#fffdf8"/>
+      <rect x="1116" y="366" width="18" height="18" fill="#2b2620"/><rect x="1134" y="366" width="18" height="18" fill="#fffdf8"/><rect x="1152" y="366" width="18" height="18" fill="#2b2620"/>
+    </g>
+  </g>
+</svg>

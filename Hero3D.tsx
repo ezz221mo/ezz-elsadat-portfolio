@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-// A 3D letter Z (for Zodex) in the site's green and orange tones. Falls back to nothing if WebGL is missing.
+// A 3D letter Z (for Zodex) in the site's muted sage and clay tones. Falls back to nothing if WebGL is missing.
 export default function Hero3D() {
   const mount = useRef(null);
   useEffect(() => {
@@ -24,30 +24,30 @@ export default function Hero3D() {
     zs.closePath();
     const zgeo = new THREE.ExtrudeGeometry(zs, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 4 });
     zgeo.center();
-    const zmesh = new THREE.Mesh(zgeo, new THREE.MeshStandardMaterial({ color: 0x3f8a5f, emissive: 0x1f5238, emissiveIntensity: 0.9, metalness: 0.35, roughness: 0.35 }));
-    const zedges = new THREE.LineSegments(new THREE.EdgesGeometry(zgeo, 30), new THREE.LineBasicMaterial({ color: 0xf0b37a, transparent: true, opacity: 1 }));
+    const zmesh = new THREE.Mesh(zgeo, new THREE.MeshStandardMaterial({ color: 0x5c8a6e, emissive: 0x2e5b45, emissiveIntensity: 0.22, metalness: 0.15, roughness: 0.55 }));
+    const zedges = new THREE.LineSegments(new THREE.EdgesGeometry(zgeo, 30), new THREE.LineBasicMaterial({ color: 0xbc7a3c, transparent: true, opacity: 0.55 }));
     const wire = new THREE.Mesh(
       new THREE.IcosahedronGeometry(3.9, 1),
-      new THREE.MeshBasicMaterial({ color: 0xc8742a, wireframe: true, transparent: true, opacity: 0.16 })
+      new THREE.MeshBasicMaterial({ color: 0xa86428, wireframe: true, transparent: true, opacity: 0.08 })
     );
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(4.3, 0.03, 8, 120),
-      new THREE.MeshBasicMaterial({ color: 0x8fbf9f, transparent: true, opacity: 0.45 })
+      new THREE.MeshBasicMaterial({ color: 0x5c8a6e, transparent: true, opacity: 0.28 })
     );
     ring.rotation.x = 1.25;
     const zgroup = new THREE.Group();
     zgroup.add(zmesh, zedges);
     group.add(zgroup, wire, ring);
 
-    const N = 260, pos = new Float32Array(N * 3);
+    const N = 140, pos = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) { const r = 4 + Math.random() * 5, a = Math.random() * 6.283, b = Math.random() * 3.14; pos[i * 3] = r * Math.sin(b) * Math.cos(a); pos[i * 3 + 1] = r * Math.cos(b); pos[i * 3 + 2] = r * Math.sin(b) * Math.sin(a) - 2; }
     const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xf0b37a, size: 0.05, transparent: true, opacity: 0.8 }));
+    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbc7a3c, size: 0.04, transparent: true, opacity: 0.35 }));
     scene.add(pts);
 
-    scene.add(new THREE.AmbientLight(0xf3efe6, 0.6));
-    const l1 = new THREE.PointLight(0xe0903f, 90, 40); l1.position.set(5, 4, 6); scene.add(l1);
-    const l2 = new THREE.PointLight(0x4a8a63, 70, 40); l2.position.set(-6, -3, 5); scene.add(l2);
+    scene.add(new THREE.AmbientLight(0xfff6e8, 0.85));
+    const l1 = new THREE.PointLight(0xd9a86c, 42, 40); l1.position.set(5, 4, 6); scene.add(l1);
+    const l2 = new THREE.PointLight(0x7fa98c, 34, 40); l2.position.set(-6, -3, 5); scene.add(l2);
 
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight || 1;
@@ -86,5 +86,5 @@ export default function Hero3D() {
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
     };
   }, []);
-  return <div ref={mount} className="absolute inset-0 -z-0 opacity-90" aria-hidden="true" />;
+  return <div ref={mount} className="absolute inset-0 -z-0 opacity-45" aria-hidden="true" />;
 }

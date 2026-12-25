@@ -44,17 +44,17 @@ export default function App() {
   useEffect(() => setOpen(false), [route]);
 
   const NavLink = ({ k, cls = "" }) => (
-    <a href={"#/" + k} className={`rounded-full px-4 py-2.5 font-semibold transition ${route === k ? "bg-gradient-to-br from-green-600/35 to-orange-600/30 text-cream-100 ring-1 ring-orange-300/35" : "text-cream-200 hover:bg-cream-100/10"} ${cls}`}>{t["nav_" + k]}</a>
+    <a href={"#/" + k} className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-semibold transition ${route === k ? "bg-green-600/12 text-green-700 ring-1 ring-green-600/25" : "text-cream-200 hover:bg-cream-100/5"} ${cls}`}>{t["nav_" + k]}</a>
   );
   const Brand = () => (
-    <a href="#/home" className="flex items-center gap-2.5 font-extrabold">
-      <span className="grid h-10 w-10 place-items-center rounded-xl grad-bg text-xl font-black">Z</span><span className="text-[15px] sm:text-base">{t.brand}</span>
+    <a href="#/home" className="flex min-h-[44px] items-center gap-2.5 font-extrabold">
+      <span className="grid h-10 w-10 place-items-center rounded-xl grad-bg text-xl font-black text-white">Z</span><span className="text-[15px] sm:text-base">{t.brand}</span>
     </a>
   );
 
   return (
-    <div className="min-h-screen" style={{ background: "radial-gradient(900px 500px at 85% -10%,rgba(47,107,74,.35),transparent 60%),radial-gradient(800px 500px at 0% 40%,rgba(200,116,42,.16),transparent 60%),#11130d" }}>
-      <header className="sticky top-0 z-50 flex items-center justify-between gap-4 border-b border-cream-100/10 bg-ink-900/80 px-4 py-3 backdrop-blur-xl sm:px-10">
+    <div className="min-h-screen" style={{ background: "radial-gradient(900px 500px at 85% -10%,rgba(92,138,110,.14),transparent 60%),radial-gradient(800px 500px at 0% 40%,rgba(188,122,60,.08),transparent 60%),#faf6ee" }}>
+      <header className="sticky top-0 z-50 flex items-center justify-between gap-4 border-b border-cream-100/10 bg-ink-900/85 px-5 py-3 backdrop-blur-xl sm:px-10 lg:px-12">
         <Brand />
         <nav className="hidden gap-1.5 md:flex">{Object.keys(PAGES).map((k) => <NavLink key={k} k={k} />)}</nav>
         <div className="flex items-center gap-2.5">
@@ -77,20 +77,20 @@ export default function App() {
         </motion.main>
       </AnimatePresence>
 
-      <footer className="mt-10 border-t border-cream-100/10 bg-ink-800 px-4 pb-6 pt-12 sm:px-10">
-        <div className="mx-auto grid max-w-[1180px] gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <footer className="mt-10 border-t border-cream-100/10 bg-ink-700/60 px-5 pb-8 pt-16 sm:px-10 lg:px-12">
+        <div className="mx-auto grid max-w-[1280px] gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div><Brand /><p className="mt-3 text-[15px] text-cream-400">{t.foot_blurb}</p></div>
-          <div className="flex flex-col"><h4 className="mb-2 font-bold text-orange-300">{t.foot_links}</h4>{Object.keys(PAGES).map((k) => <a key={k} href={"#/" + k} className="py-1 text-cream-200 hover:text-green-300">{t["nav_" + k]}</a>)}</div>
+          <div className="flex flex-col"><h4 className="mb-2 font-bold text-orange-300">{t.foot_links}</h4>{Object.keys(PAGES).map((k) => <a key={k} href={"#/" + k} className="flex min-h-[44px] items-center text-cream-200 hover:text-green-300">{t["nav_" + k]}</a>)}</div>
           <div className="flex flex-col"><h4 className="mb-2 font-bold text-orange-300">{t.foot_contact}</h4>
-            <a dir="ltr" href="tel:+201044960460" style={{unicodeBidi:"isolate"}} className="block w-full py-1 text-right text-cream-200 hover:text-green-300">{contact.phone}</a>
-            <a href={"mailto:" + contact.email} className="py-1 text-cream-200 hover:text-green-300">{contact.email}</a>
-            <span className="py-1 text-cream-400">{t.address_short}</span></div>
+            <a dir="ltr" href="tel:+201044960460" style={{unicodeBidi:"isolate"}} className="flex min-h-[44px] w-full items-center text-cream-200 hover:text-green-300">{contact.phone}</a>
+            <a href={"mailto:" + contact.email} className="flex min-h-[44px] items-center text-cream-200 hover:text-green-300">{contact.email}</a>
+            <span className="flex min-h-[44px] items-center text-cream-400">{t.address_short}</span></div>
           <div><h4 className="mb-2 font-bold text-orange-300">{t.foot_social}</h4>
             <div className="flex flex-wrap gap-2.5">{SOCIALS.map(([k, u, n]) => (
-              <a key={k} href={u} target="_blank" rel="noopener" aria-label={n} className="grid h-11 w-11 place-items-center rounded-xl bg-cream-100/10 transition hover:-translate-y-1 hover:bg-gradient-to-br hover:from-green-600 hover:to-orange-600">
+              <a key={k} href={u} target="_blank" rel="noopener" aria-label={n} className="grid h-11 w-11 place-items-center rounded-xl bg-cream-100/5 ring-1 ring-cream-100/10 transition hover:-translate-y-0.5 hover:bg-green-600 hover:text-white">
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current"><path d={ICONS[k]} /></svg></a>))}</div></div>
         </div>
-        <div className="mx-auto mt-8 flex max-w-[1180px] flex-wrap justify-between gap-3 border-t border-cream-100/10 pt-5 text-[15px]">
+        <div className="mx-auto mt-10 flex max-w-[1280px] flex-wrap justify-between gap-3 border-t border-cream-100/10 pt-6 text-[15px]">
           <span className="font-bold text-green-300">{t.salawat}</span>
           <span className="text-cream-400">© 2026 {t.brand}</span>
         </div>

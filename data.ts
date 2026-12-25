@@ -1,4 +1,4 @@
-import salamtak from "./img-salamtak.jpg";
+import salamtak from "./img-salamtak.svg";
 import nabd from "./img-nabd.jpg";
 import products from "./img-products.jpg";
 import zedflow from "./img-zedflow.svg";
@@ -48,7 +48,7 @@ export const projects: Project[] = [
   },
   {
     id: "grocery", image: grocery, status: "live", isNew: true,
-    title: { ar: "بقالة أم محمود — كاشير بدون إنترنت", en: "Om Mahmoud Grocery — Offline POS" },
+    title: { ar: "البقالة — كاشير بدون إنترنت", en: "Al-Baqala — Offline POS" },
     desc: {
       ar: "تطبيق أندرويد يعمل بدون إنترنت لإدارة البقالة: نقطة بيع، مخزون، مشتريات، مصروفات، ديون العملاء وتقارير PDF.",
       en: "An offline-first Android app for running a grocery shop: point of sale, inventory, purchases, expenses, damaged stock, a customer-debt ledger, and sales and finance reports, with Arabic RTL PDF and ZIP export.",

@@ -30,7 +30,7 @@ export function SpotlightCard({ children, className = "" }) {
       onMouseMove={(e) => { const r = ref.current.getBoundingClientRect(); setPos({ x: e.clientX - r.left, y: e.clientY - r.top }); }}
       onMouseLeave={() => setPos({ x: -400, y: -400 })}>
       <div className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{ background: `radial-gradient(320px circle at ${pos.x}px ${pos.y}px, rgba(224,144,63,.20), transparent 70%)` }} />
+        style={{ background: `radial-gradient(320px circle at ${pos.x}px ${pos.y}px, rgba(92,138,110,.13), transparent 70%)` }} />
       {children}
     </div>
   );
@@ -42,7 +42,7 @@ export function Marquee({ items }) {
     <div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)", WebkitMaskImage: "linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)" }}>
       <div className="marquee-track">
         {list.map((s, i) => (
-          <span key={i} className={`whitespace-nowrap rounded-full px-5 py-2 text-[15px] font-semibold border ${i % 3 === 0 ? "bg-orange-600/15 border-orange-300/30" : "bg-green-600/20 border-green-300/30"}`}>{s}</span>
+          <span key={i} className={`inline-flex min-h-[42px] items-center whitespace-nowrap rounded-full px-5 py-2 text-[15px] font-semibold border ${i % 3 === 0 ? "bg-orange-500/10 border-orange-600/25 text-orange-700" : "bg-green-500/10 border-green-600/25 text-green-700"}`}>{s}</span>
         ))}
       </div>
     </div>
