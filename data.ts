@@ -4,6 +4,7 @@ import products from "./img-products.jpg";
 import zedflow from "./img-zedflow.svg";
 import grocery from "./img-grocery.svg";
 import game from "./img-game.svg";
+import player from "./img-player.svg";
 import cv from "./Ezz-ElDin-ElSadat-CV.pdf";
 
 // Add new projects here (or from the browser console with addProject({...}), saved on that device only).
@@ -67,13 +68,24 @@ export const projects: Project[] = [
     cta: { ar: "زيارة المتجر", en: "Visit store" },
   },
   {
-    id: "zedflow", image: zedflow, status: "build",
+    id: "zedflow", image: zedflow, status: "live",
     title: { ar: "ZedFlow", en: "ZedFlow" },
     desc: {
-      ar: "منصة عربية لاكتشاف أدوات الذكاء الاصطناعي والمواقع المفيدة، مع شروحات عملية خطوة بخطوة.",
-      en: "An Arabic platform to discover useful AI tools and websites, with practical step-by-step guides.",
+      ar: "منصة عربية لاكتشاف أدوات الذكاء الاصطناعي والمواقع المفيدة، مع شروحات عملية خطوة بخطوة وتحديثات يومية لأحدث الأدوات.",
+      en: "An Arabic platform to discover useful AI tools and websites, with practical step-by-step guides and daily updates on the newest tools.",
     },
-    link: null,
+    link: "https://zedflow-site.vercel.app",
+    cta: { ar: "فتح المنصة", en: "Open platform" },
+  },
+  {
+    id: "player", image: player, status: "live", isNew: true,
+    title: { ar: "مين اللاعب؟ — لعبة تخمين كروية", en: "Who Is the Player? — Football Guessing Game" },
+    desc: {
+      ar: "لعبة تخمين بالعربي: اسأل أسئلة ذكية وخمّن اللاعب من بين 200 لاعب، مع لاعب اليوم ومود اكتشاف الفريق والمنتخب.",
+      en: "An Arabic guessing game: ask smart questions and guess the player from 200 players, with a player of the day plus team and national-team modes.",
+    },
+    link: "https://ezz221mo.github.io/who-is-the-player/",
+    cta: { ar: "العب الآن", en: "Play now" },
   },
   {
     id: "salamtak", image: salamtak, status: "live",
